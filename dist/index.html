@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es" data-type="software">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Lee tu guion sobre la cámara y graba tu exposición en el navegador.">
+<meta name="page-type" content="software"><meta name="site-kind" content="software">
+<title>Al Lente · AG CodeLab</title>
+<link rel="icon" href="ag-codelab.svg" type="image/svg+xml">
+<meta name="theme-color" content="#eef1f9">
+<link rel="stylesheet" href="studio.css?v=5"><script src="studio.js?v=5" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="shell mast">
+    <div class="brand">
+      <img src="ag-codelab.svg" width="38" height="38" alt="">
+      <span>AG CodeLab<small>Al Lente</small></span>
+    </div>
+    <nav class="nav" aria-label="Estudio"><a href="#estudio">Estudio</a><a href="#script">Guion</a><a href="#tomas">Tomas <span id="takeCount" hidden></span></a></nav>
+    <span class="local"><span aria-hidden="true"></span> Grabación local</span>
+  </div>
+</header>
+<main class="shell">
+<section class="intro" data-enter>
+  <div><h1>Al Lente<span aria-hidden="true">.</span></h1><p>Lee, ensaya y graba tus exposiciones mirando hacia la cámara.</p></div>
+  <a class="jump" href="#script">Editar guion</a>
+</section>
+<div class="workspace">
+<section class="studio" id="estudio" aria-labelledby="visor-title">
+<div class="monitor">
+<div class="monitor-head"><h2 id="visor-title">Monitor</h2><span id="cameraState" class="state">CÁMARA APAGADA</span></div>
+<div class="stage" id="stage">
+<canvas id="frame" width="1280" height="720" aria-hidden="true"></canvas><video id="cameraVideo" muted autoplay playsinline aria-hidden="true" hidden></video>
+<div class="shade"></div><div class="guides" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="time" id="timer" aria-label="Tiempo de grabación">00:00</div>
+<div class="reading" id="reading" aria-hidden="true"><div class="prompt-window"><div id="lines"></div></div></div>
+<div class="count" id="count" hidden></div>
+<span class="stage-label" id="stageLabel">ESCENA DE MUESTRA</span>
+<button id="fullscreen" class="fullscreen" type="button" aria-label="Ver visor en pantalla completa" title="Pantalla completa"><span class="frame-icon" aria-hidden="true"></span></button>
+</div>
+<div class="deck">
+<button class="control" id="camera" type="button"><span class="camera-icon" aria-hidden="true"></span><span id="cameraLabel">Activar cámara</span></button>
+<button class="control" id="play" type="button" aria-keyshortcuts="Alt+P"><span class="play-icon" aria-hidden="true"></span><span id="playLabel">Leer guion</span></button>
+<button class="control reset" type="button" id="reset" aria-keyshortcuts="Alt+R">Volver al inicio</button>
+<button class="record" id="record" type="button" aria-keyshortcuts="Alt+G"><span aria-hidden="true"></span><span id="recordLabel">Grabar</span></button>
+</div>
+</div>
+<div class="feedback" id="feedback" role="status" aria-live="polite">El guion solo aparece en tu visor.</div>
+<a id="external" class="external" href="https://encuadre-estudio.adoredwarbler3.chatgpt.site/" target="_blank" rel="noopener" hidden>Abrir Al Lente en el navegador</a>
+<a id="download" class="download" hidden>Descargar video</a>
+
+</section>
+<aside class="editor" aria-label="Guion y ajustes">
+<div class="script-panel" aria-labelledby="script-title">
+<div class="section-head editor-head"><h2 id="script-title">Tu guion</h2><output id="words" for="script">0 palabras</output></div>
+<label class="sr" for="script">Texto del guion</label>
+<textarea id="script" spellcheck="false" placeholder="Pega o escribe tu guion aquí.">Hello, my name is…
+Jelóu, mai néim iz…
+
+Today I’m going to talk about…
+Tudéi aim góuin tu tok abáut…</textarea>
+<p class="hint">Pega el texto en inglés y escribe la pronunciación debajo de cada frase.</p>
+</div>
+<div class="settings">
+<h2>Lectura</h2>
+<div class="range"><label for="speed">Velocidad</label><output id="speedValue" for="speed">1.0×</output><input id="speed" type="range" min="0.25" max="3" step="0.05" value="1"></div>
+<div class="range"><label for="size">Tamaño de letra</label><output id="sizeValue" for="size">42 px</output><input id="size" type="range" min="22" max="80" value="42"></div>
+<div class="range"><label for="position">Altura del guion</label><output id="positionValue" for="position">43 %</output><input id="position" type="range" min="22" max="70" value="43"></div>
+<label class="check"><input type="checkbox" id="overlay" checked> Mostrar guion en el visor</label>
+<label class="check"><input type="checkbox" id="mirror"> Reflejar la cámara</label>
+<label class="check"><input type="checkbox" id="countdownEnabled" checked> Cuenta regresiva de 3 s</label>
+</div>
+<section class="shortcuts" aria-labelledby="shortcut-title"><h2 id="shortcut-title">Atajos</h2><dl><div><dt>Grabar o detener</dt><dd><kbd>Alt</kbd> + <kbd>G</kbd></dd></div><div><dt>Leer o pausar</dt><dd><kbd>Alt</kbd> + <kbd>P</kbd></dd></div><div><dt>Reiniciar guion</dt><dd><kbd>Alt</kbd> + <kbd>R</kbd></dd></div></dl></section>
+</aside>
+<div class="library">
+<section class="backgrounds" aria-labelledby="background-title">
+<div class="section-head"><h2 id="background-title">Fondos de video</h2></div>
+<div class="choices" id="choices" role="group" aria-label="Fondos del video">
+<button type="button" class="preset" data-background="none" aria-pressed="true"><span class="thumb plain"><span class="frame-icon" aria-hidden="true"></span></span><span>Sin fondo</span></button>
+<button type="button" class="preset" data-background="studio" aria-pressed="false"><span class="thumb photo"></span><span>Estudio</span></button>
+<button type="button" class="preset" data-background="dusk" aria-pressed="false"><span class="thumb dusk"></span><span>Atardecer</span></button>
+<button type="button" class="preset" data-background="custom" aria-pressed="false"><span id="customThumb" class="thumb upload"><b aria-hidden="true">+</b></span><span>Subir imagen</span></button>
+</div>
+<input type="file" id="imageFile" accept="image/*" hidden>
+</section>
+<section class="takes" id="tomas" aria-labelledby="takes-title"><h2 id="takes-title">Tomas</h2><p id="takeEmpty">Tus grabaciones de esta sesión aparecerán aquí.</p><ol id="takeList"></ol></section>
+</div>
+</div>
+</main>
+<dialog id="takeDialog" aria-labelledby="takeTitle"><div class="section-head"><h2 id="takeTitle">Vista previa</h2><form method="dialog"><button type="submit">Cerrar</button></form></div><video id="takeVideo" controls playsinline></video></dialog>
+</body>
+</html>
+
+
+
+
+
